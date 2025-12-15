@@ -95,14 +95,35 @@ let gameOver = false;
 let endTime = 0;
 let stepCooldown = 0;
 
+function randomPosition(size) {
+  const margin = 40;
+  return {
+    x: margin + Math.random() * (canvas.width - size - margin * 2),
+    y: margin + Math.random() * (canvas.height - size - margin * 2)
+  };
+}
+
 function resetGame() {
   gameOver = false;
-  player.x = canvas.width / 2;
-  player.y = canvas.height / 2;
-  gift.x = Math.random() * (canvas.width - gift.size);
-  gift.y = Math.random() * (canvas.height - gift.size);
+
+  let p, g, dist;
+  do {
+    p = randomPosition(player.size);
+    g = randomPosition(gift.size);
+    dist = Math.hypot(p.x - g.x, p.y - g.y);
+  } while (dist < Math.min(canvas.width, canvas.height) * 0.6);
+
+  player.x = p.x;
+  player.y = p.y;
+
+  gift.x = g.x;
+  gift.y = g.y;
+
   gift.speedMultiplier = 2;
   gift.fleeing = false;
+  gift.vx = Math.random() < 0.5 ? -1 : 1;
+  gift.vy = Math.random() < 0.5 ? -1 : 1;
+
   particles = snowParticles();
 }
 
@@ -176,3 +197,4 @@ loop(performance.now());
 </script>
 </body>
 </html>
+
